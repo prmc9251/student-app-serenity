@@ -1,6 +1,9 @@
 package com.studentapp.resrassured.loggingrequestresponse;
 
+import com.studentapp.constants.EndPoints;
 import com.studentapp.testbase.TestBase;
+import io.restassured.response.Response;
+import net.serenitybdd.rest.SerenityRest;
 import org.junit.Test;
 
 /**
@@ -12,6 +15,10 @@ public class LoggingRequestDetails extends TestBase {
      */
     @Test
     public void test001() {
+        Response response = SerenityRest.given().log().ifValidationFails()
+                .when()
+                .get(EndPoints.GET_ALL_STUDENT);
+        response.then().log().ifValidationFails().statusCode(200);
         System.out.println("---------------Printing Request Headers------------------");
     }
 
