@@ -1,6 +1,7 @@
 package com.studentapp.testbase;
 
 import com.studentapp.constants.Path;
+import com.studentapp.utils.PropertyReader;
 import io.restassured.RestAssured;
 import org.junit.BeforeClass;
 
@@ -9,10 +10,13 @@ import org.junit.BeforeClass;
  */
 public class TestBase {
 
+    public static PropertyReader propertyReader;
+
     @BeforeClass
-    public static void setUp(){
-        RestAssured.baseURI = "http://localhost";
-        RestAssured.port = 8085;
+    public static void setUp() {
+        propertyReader = PropertyReader.getInstance();
+        RestAssured.baseURI = propertyReader.getProperty("baseUrl");
+        RestAssured.port = Integer.parseInt(propertyReader.getProperty("port"));
         RestAssured.basePath = Path.STUDENT;
     }
 
